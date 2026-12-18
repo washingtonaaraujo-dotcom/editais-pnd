@@ -1118,7 +1118,8 @@
       })();
 
       /* ---------- UFs a partir dos dados ---------- */
-      (function fillUfs() {
+      function fillUfs() {
+        while (els.uf.options.length > 1) els.uf.remove(1);
         var seen = {};
         EDITAIS.forEach(function (ed) { seen[ed.uf] = true; });
         Object.keys(seen).sort().forEach(function (uf) {
@@ -1126,7 +1127,9 @@
           opt.value = uf; opt.textContent = uf;
           els.uf.appendChild(opt);
         });
-      })();
+        els.uf.value = state.uf;
+      }
+      fillUfs();
 
       /* ---------- Eventos ---------- */
       els.chips.addEventListener("click", function (e) {
@@ -1172,6 +1175,21 @@
       });
 
       render();
+
+      /* ---------- Lista de editais publicada pelo Painel (editais.json) ---------- */
+      (function loadRemote() {
+        if (!/^https?:/.test(location.protocol)) return;
+        fetch("editais.json?t=" + Date.now(), { cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (data) {
+            if (!data || !Array.isArray(data.editais) || !data.editais.length) return;
+            EDITAIS = data.editais;
+            if (data.atualizado) DATA_UPDATED = data.atualizado;
+            fillUfs();
+            render();
+          })
+          .catch(function () {});
+      })();
 
       /* ---------- App: instalação, sem internet e atualização diária ---------- */
       (function app() {

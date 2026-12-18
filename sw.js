@@ -1,6 +1,6 @@
 // Service worker do app Editais da PND.
 // Ao atualizar a lista de editais, troque a versão abaixo (ex.: v2, v3...) para os celulares baixarem a nova.
-var VERSION = "editais-pnd-v3";
+var VERSION = "editais-pnd-v4";
 var SHELL = [
   "./",
   "./index.html",
@@ -37,6 +37,18 @@ self.addEventListener("fetch", function (e) {
         caches.open(VERSION).then(function (c) { c.put("./index.html", copy); });
         return res;
       }).catch(function () { return caches.match("./index.html"); })
+    );
+    return;
+  }
+
+  // Lista de editais: sempre tenta a versão mais nova; sem internet usa a última salva.
+  if (url.origin === location.origin && /editais\.json$/.test(url.pathname)) {
+    e.respondWith(
+      fetch(req).then(function (res) {
+        var copy = res.clone();
+        caches.open(VERSION).then(function (c) { c.put("./editais.json", copy); });
+        return res;
+      }).catch(function () { return caches.match("./editais.json"); })
     );
     return;
   }
