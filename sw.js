@@ -1,6 +1,6 @@
 // Service worker do app Editais da PND.
 // Ao atualizar a lista de editais, troque a versão abaixo (ex.: v2, v3...) para os celulares baixarem a nova.
-var VERSION = "editais-pnd-v2";
+var VERSION = "editais-pnd-v3";
 var SHELL = [
   "./",
   "./index.html",

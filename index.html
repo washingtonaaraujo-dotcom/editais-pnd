@@ -333,6 +333,15 @@
       .resumo li { margin-bottom: 5px; }
       .resumo-empty { font-size: 0.88rem; color: var(--muted); margin: 0; }
       .aviso { background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-ink); border-radius: 12px; padding: 9px 12px; font-size: 0.88rem; margin: 0; }
+      .kind-tabs { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .kind-tab {
+        min-height: 64px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface);
+        color: var(--ink); cursor: pointer; padding: 8px 10px; text-align: left; box-shadow: var(--shadow);
+      }
+      .kind-tab strong { display: block; font-family: "Archivo", sans-serif; font-size: 1rem; }
+      .kind-tab span { font-size: 0.8rem; color: var(--muted); }
+      .kind-tab[aria-selected="true"] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+      .kind-tab[aria-selected="true"] span { color: var(--brand-ink); opacity: .85; }
     </style>
   </head>
   <body>
@@ -389,6 +398,8 @@
           Dados atualizados em <strong id="updated-date"></strong>.
         </p>
       </div>
+
+      <div class="kind-tabs" id="kind-tabs" role="tablist" aria-label="Tipo de seleção"></div>
 
       <section class="filters" aria-labelledby="filters-title">
         <h2 id="filters-title">Buscar editais</h2>
@@ -567,6 +578,10 @@
         { id: "itaipulandia-pr", place: "Itaipulândia", uf: "PR", region: "Sul", network: "Rede municipal",
           immediate: 4, reserve: 1, note: null, edital: null,
           start: "2026-12-18", end: "2027-01-04", period: "18 de dezembro de 2026 a 4 de janeiro de 2027" },
+        { id: "sao-paulo-sp", place: "São Paulo", uf: "SP", region: "Sudeste", network: "Rede municipal",
+          immediate: null, reserve: null, edital: null,
+          note: "Banco de professores temporários para 2027 (sem número fixo de vagas)",
+          start: "2026-12-15", end: "2026-12-23", period: "15 a 23 de dezembro de 2026" },
         { id: "rio-grande-do-sul-rs", place: "Rio Grande do Sul", uf: "RS", region: "Sul", network: "Rede estadual",
           immediate: null, reserve: null, edital: null,
           note: "Cadastro temporário para contratação emergencial de professores",
@@ -629,6 +644,17 @@
             "Concurso para vagas efetivas na Secretaria Municipal de Educação (banca IBGP).",
             "Só pode seguir para a 2ª etapa quem fez a PND de 2025 ou 2026 com nota global mínima de 50%.",
             "Vagas para professores, pedagogos e funções pedagógicas, mais cadastro de reserva."
+          ] },
+        "sao-paulo-sp": {
+          tipo: "Temporário", salario: null, salarioValor: null, carga: null,
+          semProva: true, pnd: "Só a nota da PND 2025 ou 2026 (mínimo de 50 pontos, na área da função). Quem não fez a PND é classificado pelo tempo de docência",
+          edital: null,
+          resumo: [
+            "Edital SME nº 8/2026 da Prefeitura de São Paulo: banco de professores temporários para 2027.",
+            "Contrato de até 12 meses, que pode ser prorrogado.",
+            "Não tem prova: você só indica a nota da PND. Nota abaixo de 50 ou de área diferente da função não conta.",
+            "Quem usa a nota da PND não pode usar o tempo de docência como critério.",
+            "Inscrição online e gratuita no site de contratação da Prefeitura."
           ] },
         "rio-grande-do-sul-rs": {
           tipo: "Temporário", salario: null, salarioValor: null, carga: null,
@@ -877,6 +903,20 @@
         }
       }
 
+      function renderKindTabs() {
+        var c = { "": EDITAIS.length, "Efetivo": 0, "Temporário": 0 };
+        EDITAIS.forEach(function (ed) { if (ed.tipo) c[ed.tipo] += 1; });
+        var defs = [
+          ["Efetivo", "Concursos", c["Efetivo"] + " · vaga efetiva"],
+          ["Temporário", "Seletivos", c["Temporário"] + " · temporário"],
+          ["", "Todos", c[""] + " editais"]
+        ];
+        document.getElementById("kind-tabs").innerHTML = defs.map(function (d) {
+          return '<button type="button" class="kind-tab" role="tab" data-kind="' + d[0] + '" aria-selected="' +
+            (state.tipo === d[0]) + '"><strong>' + d[1] + '</strong><span>' + d[2] + '</span></button>';
+        }).join("");
+      }
+
       function renderChips(today) {
         var counts = { "ativos": 0, "abertas": 0, "em-breve": 0, "confirmar": 0, "encerradas": 0, "todos": EDITAIS.length };
         EDITAIS.forEach(function (ed) {
@@ -1021,6 +1061,8 @@
         renderStale(today);
         renderStats(today);
         renderChips(today);
+        renderKindTabs();
+        els.tipo.value = state.tipo;
         var q = normalize(state.query.trim());
         var filtered = EDITAIS.filter(function (ed) {
           var st = statusOf(ed, today);
@@ -1113,6 +1155,12 @@
       els.uf.addEventListener("change", function () { state.uf = els.uf.value; render(); });
       els.sort.addEventListener("change", function () { state.sort = els.sort.value; render(); });
       els.network.addEventListener("change", function () { state.network = els.network.value; render(); });
+      document.getElementById("kind-tabs").addEventListener("click", function (e) {
+        var b = e.target.closest(".kind-tab");
+        if (!b) return;
+        state.tipo = b.getAttribute("data-kind");
+        render();
+      });
       els.tipo.addEventListener("change", function () { state.tipo = els.tipo.value; render(); });
       els.noExam.addEventListener("click", function () { state.noExam = !state.noExam; render(); });
       els.favToggle.addEventListener("click", function () { state.onlyFavs = !state.onlyFavs; render(); });
