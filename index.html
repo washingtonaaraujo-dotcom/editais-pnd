@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Acompanhe os editais de seleção de professores que utilizam a nota da Prova Nacional Docente (PND): vagas, prazos de inscrição e links oficiais do MEC." />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <title>Editais da PND</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0a6b45" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Editais PND" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef3ee;
+        --surface: #ffffff;
+        --surface-2: #e3ede1;
+        --ink: #14231b;
+        --muted: #4c5d53;
+        --line: #c9d8c9;
+        --brand: #0a6b45;
+        --brand-ink: #ffffff;
+        --brand-soft: #d9ecdd;
+        --accent: #f2b705;
+        --open: #0a6b45;
+        --open-bg: #d9ecdd;
+        --soon: #8a5a00;
+        --soon-bg: #fbeecd;
+        --closed: #6b6f6b;
+        --closed-bg: #e6e8e6;
+        --check: #7a3b8f;
+        --check-bg: #f0e2f5;
+        --warn-bg: #fff6dd;
+        --warn-line: #e3c35a;
+        --warn-ink: #5c4700;
+        --shadow: 0 10px 28px rgba(20, 55, 38, 0.12);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e1712;
+          --surface: #18241c;
+          --surface-2: #1f2f24;
+          --ink: #eef5ee;
+          --muted: #a9bcae;
+          --line: #2e4234;
+          --brand: #35b57c;
+          --brand-ink: #07130c;
+          --brand-soft: #1d3a29;
+          --accent: #f2b705;
+          --open: #5fd69d;
+          --open-bg: #173626;
+          --soon: #f5c86b;
+          --soon-bg: #3a2f12;
+          --closed: #a7ada7;
+          --closed-bg: #262b27;
+          --check: #d3a5e8;
+          --check-bg: #322040;
+          --warn-bg: #332a10;
+          --warn-line: #8a7326;
+          --warn-ink: #f3dd9a;
+          --shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      h1, h2, h3 { font-family: "Archivo", "Public Sans", system-ui, sans-serif; line-height: 1.15; margin: 0; }
+      a { color: var(--brand); }
+      button, select, input { font: inherit; min-height: 44px; }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: linear-gradient(150deg, #084c31 0%, #0a6b45 58%, #0e7d54 100%);
+        color: #f2f8f2;
+        padding: 34px 0 30px;
+        border-bottom: 5px solid var(--accent);
+      }
+      @media (prefers-color-scheme: dark) {
+        .hero { background: linear-gradient(150deg, #062d1e 0%, #084c31 58%, #0a5a3c 100%); }
+      }
+      .hero .kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.35);
+        color: #eaf5ea; border-radius: 999px; padding: 5px 12px;
+        font-size: 0.82rem; font-weight: 600;
+      }
+      .hero h1 { font-size: clamp(1.9rem, 6vw, 3rem); font-weight: 800; margin: 14px 0 10px; max-width: 18ch; }
+      .hero p.lead { margin: 0; max-width: 62ch; font-size: 1.05rem; color: #dcefe0; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 48px; padding: 10px 18px; border-radius: 12px;
+        font-weight: 700; text-decoration: none; border: 2px solid transparent;
+        cursor: pointer; transition: transform .12s ease, background .12s ease;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-accent { background: var(--accent); color: #231a00; }
+      .btn-ghost { background: transparent; color: #f2f8f2; border-color: rgba(255,255,255,0.55); }
+      .stats {
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 24px;
+      }
+      @media (min-width: 720px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+      .stat {
+        background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
+        border-radius: 14px; padding: 12px 14px;
+      }
+      .stat strong { display: block; font-family: "Archivo", sans-serif; font-size: 1.7rem; font-weight: 800; line-height: 1.1; }
+      .stat span { font-size: 0.85rem; color: #cfe6d4; }
+
+      /* ---------- Aviso ---------- */
+      .notice {
+        margin-top: 18px; background: var(--warn-bg); border: 1px solid var(--warn-line);
+        color: var(--warn-ink); border-radius: var(--radius); padding: 14px 16px;
+        display: flex; gap: 12px; align-items: flex-start;
+      }
+      .notice svg { flex: 0 0 auto; margin-top: 2px; }
+      .notice p { margin: 0; font-size: 0.95rem; }
+      .notice strong { font-weight: 700; }
+
+      /* ---------- Filtros ---------- */
+      .filters {
+        margin-top: 18px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px;
+      }
+      .filters h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; }
+      .filter-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+      @media (min-width: 720px) {
+        .filter-grid { grid-template-columns: repeat(3, 1fr); }
+      }
+      .field label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+      .field input, .field select {
+        width: 100%; padding: 10px 12px; border-radius: 10px;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .field input::placeholder { color: var(--muted); }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .chip {
+        min-height: 44px; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        font-weight: 600; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 7px;
+      }
+      .chip .dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; flex: 0 0 auto; }
+      .chip[data-status="abertas"] { color: var(--open); }
+      .chip[data-status="em-breve"] { color: var(--soon); }
+      .chip[data-status="encerradas"] { color: var(--closed); }
+      .chip[data-status="confirmar"] { color: var(--check); }
+      .chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+      .chip .count { font-weight: 700; opacity: .85; }
+      .filter-foot {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px;
+      }
+      .fav-toggle {
+        min-height: 44px; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
+      }
+      .fav-toggle[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #231a00; }
+      .fav-note { font-size: 0.83rem; color: var(--muted); }
+      .clear-btn {
+        margin-left: auto; min-height: 44px; padding: 8px 6px; background: none; border: none;
+        color: var(--brand); font-weight: 700; cursor: pointer; text-decoration: underline;
+      }
+      .results-line { margin: 20px 2px 12px; color: var(--muted); font-size: 0.95rem; }
+      .results-line strong { color: var(--ink); }
+
+      /* ---------- Cards ---------- */
+      .cards { display: grid; gap: 14px; grid-template-columns: 1fr; padding-bottom: 6px; }
+      @media (min-width: 720px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 1024px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; display: flex; flex-direction: column; gap: 12px;
+        box-shadow: 0 4px 14px rgba(20, 55, 38, 0.06);
+      }
+      .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+      .card .meta { font-size: 0.82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+      .card h3 { font-size: 1.35rem; font-weight: 800; margin-top: 3px; }
+      .card h3 .uf { color: var(--brand); }
+      .fav-btn {
+        flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
+        border: 1.5px solid var(--line); background: var(--surface); cursor: pointer;
+        display: grid; place-items: center; color: var(--muted);
+      }
+      .fav-btn svg { width: 21px; height: 21px; }
+      .fav-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #231a00; }
+      .badge {
+        align-self: flex-start; display: inline-flex; align-items: center; gap: 7px;
+        border-radius: 999px; padding: 5px 12px; font-size: 0.85rem; font-weight: 700;
+      }
+      .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+      .badge-abertas { background: var(--open-bg); color: var(--open); }
+      .badge-em-breve { background: var(--soon-bg); color: var(--soon); }
+      .badge-encerradas { background: var(--closed-bg); color: var(--closed); }
+      .badge-confirmar { background: var(--check-bg); color: var(--check); }
+      .vagas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .vaga { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; }
+      .vaga strong { display: block; font-family: "Archivo", sans-serif; font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
+      .vaga span { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+      .vaga-note { background: var(--surface-2); border-radius: 12px; padding: 12px; font-weight: 600; font-size: 0.95rem; }
+      .period { font-size: 0.96rem; }
+      .period .label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+      .countdown { font-weight: 700; }
+      .countdown-urgent { color: #b3261e; }
+      @media (prefers-color-scheme: dark) { .countdown-urgent { color: #f2a49e; } }
+      .card .source-note { font-size: 0.85rem; color: var(--muted); margin: 0; }
+      .card-link {
+        margin-top: auto; display: inline-flex; align-items: center; gap: 7px;
+        min-height: 44px; font-weight: 700; text-decoration: none; color: var(--brand);
+        padding: 6px 0;
+      }
+      .card-link:hover { text-decoration: underline; }
+      .empty {
+        background: var(--surface); border: 1.5px dashed var(--line); border-radius: var(--radius);
+        padding: 34px 20px; text-align: center; color: var(--muted);
+      }
+      .empty h3 { color: var(--ink); font-size: 1.15rem; margin-bottom: 6px; }
+      .empty p { margin: 0 auto; max-width: 46ch; }
+
+      /* ---------- Como acompanhar ---------- */
+      .steps { margin: 34px 0 8px; }
+      .steps h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
+      .steps > p { color: var(--muted); margin: 0 0 16px; max-width: 64ch; }
+      .steps-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+      @media (min-width: 720px) { .steps-grid { grid-template-columns: repeat(3, 1fr); } }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+      .step .num {
+        width: 36px; height: 36px; border-radius: 50%; background: var(--brand); color: var(--brand-ink);
+        font-family: "Archivo", sans-serif; font-weight: 800; display: grid; place-items: center; margin-bottom: 10px;
+      }
+      .step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 5px; }
+      .step p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+      .alert-box {
+        margin-top: 14px; background: var(--brand-soft); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px; display: flex; flex-wrap: wrap;
+        align-items: center; gap: 14px;
+      }
+      .alert-box .txt { flex: 1 1 280px; }
+      .alert-box h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+      .alert-box p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+      .btn-brand { background: var(--brand); color: var(--brand-ink); }
+
+      footer {
+        margin-top: 36px; border-top: 1px solid var(--line); padding: 20px 0 34px;
+        color: var(--muted); font-size: 0.9rem;
+      }
+      footer h2 { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+      footer ul { margin: 0 0 12px; padding-left: 18px; }
+      footer li { margin-bottom: 5px; }
+      footer a { padding: 2px 0; }
+      footer p { margin: 0; }
+
+      /* ---------- Novos: aviso de dados antigos, ações dos cards ---------- */
+      .notice-stale { background: #fde7e4; border-color: #e7a69d; color: #6b1d14; }
+      @media (prefers-color-scheme: dark) { .notice-stale { background: #3a1915; border-color: #8a3b31; color: #f6c7bf; } }
+      .notice[hidden] { display: none; }
+      .card-foot { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+      .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .act {
+        flex: 1 1 140px; min-height: 44px; padding: 8px 12px; border-radius: 12px;
+        border: 1.5px solid var(--line); background: var(--surface-2); color: var(--ink);
+        font-weight: 700; font-size: 0.92rem; display: inline-flex; align-items: center; justify-content: center;
+        gap: 7px; text-decoration: none; cursor: pointer;
+      }
+      .act svg { width: 18px; height: 18px; flex: 0 0 auto; }
+      .act-wa { background: #25d366; border-color: #25d366; color: #062b14; }
+      .card-links { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
+      .card-links .small-link { font-size: 0.88rem; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+      .btn-wa { background: #25d366; color: #062b14; }
+      .alert-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+      /* ---------- App: instalar e modo sem internet ---------- */
+      .install-bar {
+        margin-top: 18px; background: var(--surface); border: 1.5px solid var(--brand);
+        border-radius: var(--radius); padding: 14px 16px; display: flex; flex-wrap: wrap;
+        align-items: center; gap: 12px; box-shadow: var(--shadow);
+      }
+      .install-bar[hidden] { display: none; }
+      .install-bar img { width: 48px; height: 48px; border-radius: 12px; flex: 0 0 auto; }
+      .install-bar .txt { flex: 1 1 200px; }
+      .install-bar strong { display: block; font-size: 1rem; }
+      .install-bar span { color: var(--muted); font-size: 0.9rem; }
+      .install-bar .close { background: none; border: none; color: var(--muted); font-weight: 700; cursor: pointer; padding: 8px; min-width: 44px; }
+      .offline-pill {
+        position: fixed; left: 50%; transform: translateX(-50%);
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 10;
+        background: #14231b; color: #fff; padding: 10px 16px; border-radius: 999px;
+        font-size: 0.9rem; font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,.3);
+      }
+      .offline-pill[hidden] { display: none; }
+      @media (display-mode: standalone) { .hero { padding-top: calc(34px + env(safe-area-inset-top, 0px)); } }
+      /* ---------- Resumo, salário e uso da PND ---------- */
+      .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+      .tag { border-radius: 999px; padding: 4px 10px; font-size: 0.8rem; font-weight: 700; background: var(--surface-2); color: var(--ink); }
+      .tag-efetivo { background: #dbe8ff; color: #1d3f86; }
+      .tag-temp { background: #ffe8d6; color: #7a3a07; }
+      @media (prefers-color-scheme: dark) {
+        .tag-efetivo { background: #1c2c4d; color: #b9cdf7; }
+        .tag-temp { background: #3b2616; color: #f5c39c; }
+      }
+      .salary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+      .salary strong { font-family: "Archivo", sans-serif; font-size: 1.25rem; font-weight: 800; }
+      .salary span { color: var(--muted); font-size: 0.88rem; font-weight: 600; }
+      .salary-missing { color: var(--muted); font-size: 0.9rem; }
+      .pnd-box { border-radius: 12px; padding: 10px 12px; font-size: 0.92rem; border: 1.5px solid var(--line); }
+      .pnd-box b { display: block; font-size: 0.82rem; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+      .pnd-box.ok { background: var(--open-bg); border-color: transparent; color: var(--open); }
+      .pnd-box.ok span { color: var(--ink); }
+      .resumo { border: 1.5px solid var(--line); border-radius: 12px; }
+      .resumo summary { cursor: pointer; padding: 10px 12px; font-weight: 700; min-height: 44px; display: flex; align-items: center; color: var(--brand); }
+      .resumo ul { margin: 0; padding: 0 14px 12px 30px; font-size: 0.93rem; }
+      .resumo li { margin-bottom: 5px; }
+      .resumo-empty { font-size: 0.88rem; color: var(--muted); margin: 0; }
+      .aviso { background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-ink); border-radius: 12px; padding: 9px 12px; font-size: 0.88rem; margin: 0; }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <span class="kicker">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z" fill="currentColor"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5l-6 3-6-3Z" fill="currentColor"/></svg>
+          Prova Nacional Docente · PND
+        </span>
+        <h1>Editais da PND para acompanhar</h1>
+        <p class="lead">
+          Seleções de professores que utilizam a nota da PND, reunidas em um só lugar:
+          vagas, salário, prazos, como a nota da PND é usada e um resumo de cada edital.
+          Feito para professores acompanharem — e repassarem para outros professores.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" id="hero-panel" href="#" target="_blank" rel="noopener">
+            Painel oficial do MEC
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-wa" id="hero-share" href="#" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.4-.2Z"/></svg>
+            Compartilhar no WhatsApp
+          </a>
+          <a class="btn btn-ghost" id="hero-alerts" href="#" target="_blank" rel="noopener">
+            Receber alertas por e-mail
+          </a>
+        </div>
+        <div class="stats" id="stats" aria-label="Resumo dos editais listados"></div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="install-bar" id="install-bar" hidden>
+        <img src="icons/icon-192.png" alt="" />
+        <div class="txt">
+          <strong>Instale o app Editais PND</strong>
+          <span id="install-text">Fica na tela inicial e abre mesmo sem internet.</span>
+        </div>
+        <button type="button" class="btn btn-brand" id="install-btn">Instalar</button>
+        <button type="button" class="close" id="install-close" aria-label="Fechar aviso de instalação">✕</button>
+      </div>
+      <div class="notice notice-stale" id="stale" role="alert" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".2"/><path d="M12 7v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.3" fill="currentColor"/></svg>
+        <p id="stale-text"></p>
+      </div>
+
+      <div class="notice" role="note">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 1.8 20.2h20.4L12 3Z" fill="currentColor" opacity=".25"/><path d="M12 9v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.3" fill="currentColor"/></svg>
+        <p>
+          <strong>Antes de se inscrever, confirme tudo no edital oficial da rede.</strong>
+          Prazos, requisitos e a forma de usar a nota da PND são definidos por cada estado ou
+          município, e a inscrição é feita diretamente na rede de ensino — não neste painel.
+          Dados atualizados em <strong id="updated-date"></strong>.
+        </p>
+      </div>
+
+      <section class="filters" aria-labelledby="filters-title">
+        <h2 id="filters-title">Buscar editais</h2>
+        <div class="filter-grid">
+          <div class="field">
+            <label for="search">Cidade ou UF</label>
+            <input id="search" type="search" placeholder="Ex.: Belo Horizonte, MG, Caetité…" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="region">Região</label>
+            <select id="region">
+              <option value="">Todas as regiões</option>
+              <option value="Norte">Norte</option>
+              <option value="Nordeste">Nordeste</option>
+              <option value="Centro-Oeste">Centro-Oeste</option>
+              <option value="Sudeste">Sudeste</option>
+              <option value="Sul">Sul</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="uf">UF</label>
+            <select id="uf"><option value="">Todas as UFs</option></select>
+          </div>
+          <div class="field">
+            <label for="sort">Ordenar por</label>
+            <select id="sort">
+              <option value="prazo">Prazo mais próximo</option>
+              <option value="abertura">Abertura mais próxima</option>
+              <option value="vagas">Mais vagas imediatas</option>
+              <option value="cidade">Cidade (A–Z)</option>
+              <option value="salario">Maior salário</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="network">Rede</label>
+            <select id="network">
+              <option value="">Municipal e estadual</option>
+              <option value="Rede municipal">Municipal</option>
+              <option value="Rede estadual">Estadual</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tipo">Tipo de vaga</label>
+            <select id="tipo">
+              <option value="">Efetiva e temporária</option>
+              <option value="Efetivo">Efetiva (concurso)</option>
+              <option value="Temporário">Temporária (contrato)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chips" id="status-chips" role="group" aria-label="Filtrar por situação das inscrições"></div>
+
+        <div class="filter-foot">
+          <button type="button" class="fav-toggle" id="fav-toggle" aria-pressed="false">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z"/></svg>
+            Só meus favoritos
+          </button>
+          <button type="button" class="fav-toggle" id="noexam-toggle" aria-pressed="false">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Sem prova extra
+          </button>
+          <span class="fav-note">Toque na estrela para favoritar. Os favoritos ficam salvos neste aparelho.</span>
+          <button type="button" class="clear-btn" id="clear">Limpar filtros</button>
+        </div>
+      </section>
+
+      <p class="results-line" id="results-line" aria-live="polite"></p>
+      <section class="cards" id="cards" aria-label="Lista de editais"></section>
+
+      <section class="steps" aria-labelledby="steps-title">
+        <h2 id="steps-title">Como acompanhar sem perder prazo</h2>
+        <p>Em 2026, 23 estados e 2.008 municípios aderiram à PND. Novos editais podem sair ao longo do ano, conforme cada rede organiza seu cronograma.</p>
+        <div class="steps-grid">
+          <article class="step">
+            <div class="num" aria-hidden="true">1</div>
+            <h3>Encontre a seleção</h3>
+            <p>Busque por cidade ou UF e favorite os editais que interessam. Toque em “Lembrete” para o celular avisar antes do prazo acabar.</p>
+          </article>
+          <article class="step">
+            <div class="num" aria-hidden="true">2</div>
+            <h3>Confirme no edital da rede</h3>
+            <p>Leia o edital oficial do estado ou município: é ele que define requisitos, etapas e como a nota da PND será usada.</p>
+          </article>
+          <article class="step">
+            <div class="num" aria-hidden="true">3</div>
+            <h3>Inscreva-se e avise os colegas</h3>
+            <p>A inscrição é feita diretamente na rede de ensino, dentro do prazo. Use o botão do WhatsApp para repassar o edital a outros professores.</p>
+          </article>
+        </div>
+        <div class="alert-box">
+          <div class="txt">
+            <h3>Receba avisos de editais novos</h3>
+            <p id="alert-text">Cadastre seu e-mail no boletim semanal gratuito do Painel de Editais do MEC e receba aviso quando novos editais forem publicados ou houver inscrições abertas.</p>
+          </div>
+          <div class="alert-actions" id="alert-actions"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="offline-pill" id="offline-pill" role="status" hidden>Sem internet — mostrando a última lista salva</div>
+
+    <footer>
+      <div class="wrap">
+        <h2>Fontes e atualização</h2>
+        <ul>
+          <li>Dados dos editais verificados em 17/12/2026, a partir da divulgação do MEC de 16/12/2026 resumida em: <a href="https://concursos.estrategia.com/portal/pnd-2026-vagas-por-participantes/" target="_blank" rel="noopener">Estratégia Concursos — PND 2026: cidades e estados participantes</a>.</li>
+          <li><a href="https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/mec-lanca-painel-de-editais-de-selecao-de-professores-para-participantes-da-pnd" target="_blank" rel="noopener">MEC — lançamento do Painel de Editais de Seleção de Professores para participantes da PND</a> (15/12/2026).</li>
+          <li><a id="footer-panel" href="#" target="_blank" rel="noopener">Painel oficial de Editais do MEC</a> — consulta completa e atualizada das seleções.</li>
+        </ul>
+        <p>Quando a fonte divulgou apenas uma data de inscrição, sem data final, o card pede para confirmar o prazo no edital da rede; passados 7 dias dessa data, o edital passa a aparecer como provavelmente encerrado. A situação de cada edital é calculada pela data de hoje.</p>
+      </div>
+    </footer>
+
+    <script>
+      /* =====================================================================
+         CONFIGURAÇÃO — o que você edita para atualizar a página
+         ===================================================================== */
+
+      // Data da última conferência dos editais (AAAA-MM-DD). Atualize sempre que revisar a lista.
+      // Se a página ficar mais de 7 dias sem atualização, aparece um aviso vermelho no topo.
+      var DATA_UPDATED = "2026-12-17";
+      var STALE_AFTER_DAYS = 7;
+
+      // Editais com só uma data divulgada: depois de quantos dias passam a "provavelmente encerrado".
+      var GRACE_DAYS = 7;
+
+      // Link do seu grupo ou canal de WhatsApp de alertas. Deixe "" para esconder o botão.
+      // Ex.: "https://chat.whatsapp.com/XXXXXXXX" ou "https://whatsapp.com/channel/XXXXXXXX"
+      var WHATSAPP_GROUP_URL = "";
+
+      // Endereço público desta página (usado no texto compartilhado no WhatsApp).
+      // Deixe "" para usar o endereço em que a página estiver aberta.
+      var PAGE_URL = "";
+
+      var PANEL_URL = "https://app.powerbi.com/view?r=eyJrIjoiNTAyNGFlZTEtMDlhZi00NTU1LWEzNTEtZmRlMTA1Mzk5ZTkxIiwidCI6ImI4YzI1OTMyLTVlNzYtNGIyYi05YzUzLWQ0MTc0NWU5YzkyZCJ9";
+      var ALERTS_URL = "https://forms.cloud.microsoft/pages/responsepage.aspx?id=MlnCuHZeK0ucU9QXRenJLQxVNRA3YbxPitkCOBrFLlBUOFFMUjNCTE5GMTdBWDJBRUZKTDRETlhVUiQlQCN0PWcu&route=shorturl";
+
+      // Para incluir um edital novo, copie um item e ajuste.
+      // end: null quando a fonte divulga apenas uma data (sem data final conhecida).
+      // edital: link do edital da prefeitura/estado. Se ficar null, o card aponta para o painel do MEC.
+      var EDITAIS = [
+        { id: "tabatinga-am", place: "Tabatinga", uf: "AM", region: "Norte", network: "Rede municipal",
+          immediate: 52, reserve: null, note: null, edital: null,
+          start: "2027-01-01", end: "2027-01-31", period: "1º a 31 de janeiro de 2027" },
+        { id: "caetite-ba", place: "Caetité", uf: "BA", region: "Nordeste", network: "Rede municipal",
+          immediate: null, reserve: 120, note: null, edital: null,
+          start: "2026-12-17", end: "2026-12-24", period: "17 a 24 de dezembro de 2026" },
+        { id: "itinga-do-maranhao-ma", place: "Itinga do Maranhão", uf: "MA", region: "Nordeste", network: "Rede municipal",
+          immediate: null, reserve: 33, note: null, edital: null,
+          start: "2027-01-02", end: "2027-01-15", period: "2 a 15 de janeiro de 2027" },
+        { id: "itaquirai-ms", place: "Itaquiraí", uf: "MS", region: "Centro-Oeste", network: "Rede municipal",
+          immediate: 15, reserve: null, note: null, edital: null,
+          start: "2026-12-13", end: "2026-12-15", period: "13 a 15 de dezembro de 2026" },
+        { id: "jaraguari-ms", place: "Jaraguari", uf: "MS", region: "Centro-Oeste", network: "Rede municipal",
+          immediate: null, reserve: 10, note: null, edital: null,
+          start: "2026-12-16", end: "2026-12-17", period: "16 a 17 de dezembro de 2026" },
+        { id: "rio-bananal-es", place: "Rio Bananal", uf: "ES", region: "Sudeste", network: "Rede municipal",
+          immediate: 120, reserve: null, note: null, edital: null,
+          start: "2026-12-21", end: null, period: "21 de dezembro de 2026" },
+        { id: "belo-horizonte-mg", place: "Belo Horizonte", uf: "MG", region: "Sudeste", network: "Rede municipal",
+          immediate: 112, reserve: 772, note: null, edital: null,
+          start: "2026-12-21", end: "2027-01-19", period: "21 de dezembro de 2026 a 19 de janeiro de 2027" },
+        { id: "belo-vale-mg", place: "Belo Vale", uf: "MG", region: "Sudeste", network: "Rede municipal",
+          immediate: 81, reserve: null, note: null, edital: null,
+          start: "2026-12-16", end: "2026-12-22", period: "16 a 22 de dezembro de 2026" },
+        { id: "claudio-mg", place: "Cláudio", uf: "MG", region: "Sudeste", network: "Rede municipal",
+          immediate: 35, reserve: 100, note: null, edital: null,
+          start: "2026-12-16", end: "2027-01-15", period: "16 de dezembro de 2026 a 15 de janeiro de 2027" },
+        { id: "bocaiuva-mg", place: "Bocaiúva", uf: "MG", region: "Sudeste", network: "Rede municipal",
+          immediate: 104, reserve: null, note: null, edital: null,
+          start: "2026-12-17", end: null, period: "17 de dezembro de 2026" },
+        { id: "cabeceira-grande-mg", place: "Cabeceira Grande", uf: "MG", region: "Sudeste", network: "Rede municipal",
+          immediate: 15, reserve: 150, note: null, edital: null,
+          start: "2026-12-18", end: null, period: "18 de dezembro de 2026" },
+        { id: "itaipulandia-pr", place: "Itaipulândia", uf: "PR", region: "Sul", network: "Rede municipal",
+          immediate: 4, reserve: 1, note: null, edital: null,
+          start: "2026-12-18", end: "2027-01-04", period: "18 de dezembro de 2026 a 4 de janeiro de 2027" },
+        { id: "rio-grande-do-sul-rs", place: "Rio Grande do Sul", uf: "RS", region: "Sul", network: "Rede estadual",
+          immediate: null, reserve: null, edital: null,
+          note: "Cadastro temporário para contratação emergencial de professores",
+          start: "2026-12-18", end: "2027-01-04", period: "18 de dezembro de 2026 a 4 de janeiro de 2027" }
+      ];
+
+      // Detalhes de cada edital (ideias: resumo, uso da PND e salário).
+      // tipo: "Efetivo" (concurso) ou "Temporário"; salarioValor: número usado para ordenar.
+      // semProva: true quando a prefeitura/estado NÃO aplica prova própria (só PND + títulos/currículo);
+      //           false quando tem outra prova; null quando ainda não conferimos.
+      // resumo: lista de frases curtas. aviso: diferença entre fontes que o candidato precisa conferir.
+      var DETALHES = {
+        "belo-horizonte-mg": {
+          tipo: "Efetivo", salario: "R$ 3.660,96", salarioValor: 3660.96, carga: "22h30 semanais",
+          semProva: true, pnd: "Nota da PND é a etapa única (objetiva, discursiva e nota geral) + prova de títulos",
+          edital: "https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/educacao/oportunidades-de-trabalho/edital-01-2026-retificado.pdf",
+          resumo: [
+            "Concurso para cargo efetivo de Professor Municipal na rede de BH.",
+            "Não tem prova da prefeitura: a classificação usa as notas do Boletim de Desempenho da PND 2026.",
+            "Quem tirar menos de 6 na nota discursiva da PND é eliminado.",
+            "Prova de títulos classificatória, valendo até 7 pontos.",
+            "Também paga auxílio-alimentação de R$ 18,75 por dia."
+          ] },
+        "tabatinga-am": {
+          tipo: "Temporário", salario: "R$ 2.565,31", salarioValor: 2565.31, carga: "20h semanais",
+          semProva: true, pnd: "Nota da PND 2025 ou 2026 + títulos e experiência (análise de currículo)",
+          edital: "https://www.acheconcursos.com.br/imagens/anexo/63521/edital.pdf",
+          resumo: [
+            "Contrato temporário para o ano letivo de 2027 na rede municipal.",
+            "Não tem prova da prefeitura: conta a nota da PND 2025 ou 2026, títulos e experiência.",
+            "A entrega de documentos e currículo é presencial, na Escola Municipal Professora Jociêdes Andrade, em Tabatinga.",
+            "Vagas na zona urbana, incluindo Educação Infantil e Matemática."
+          ] },
+        "itinga-do-maranhao-ma": {
+          tipo: "Temporário", salario: null, salarioValor: null, carga: null,
+          semProva: true, pnd: "Nota da PND (eliminatória e classificatória) + prova de títulos",
+          edital: null,
+          resumo: [
+            "Cadastro de reserva para professores temporários da rede municipal.",
+            "Não tem prova da prefeitura: conta a nota da PND e uma prova de títulos.",
+            "Inscrição presencial na Secretaria Municipal de Educação, gratuita para quem apresentar o comprovante de inscrição na PND.",
+            "Cargos: Educação Infantil, Anos Iniciais e Matemática (Anos Finais)."
+          ] },
+        "rio-bananal-es": {
+          tipo: "Efetivo", salario: "R$ 3.208,18", salarioValor: 3208.18, carga: "25h semanais",
+          semProva: null, pnd: "Nota da PND como etapa eliminatória e classificatória + outra etapa (confira no edital)",
+          edital: "https://www.acheconcursos.com.br/imagens/anexo/65105/edital-rio-bananal.pdf",
+          aviso: "Notícias de novembro indicam inscrições de 10 a 23/11/2026. Confira se a data de 21/12 é de nova etapa ou reabertura.",
+          resumo: [
+            "Concurso para cargos efetivos de professor e pedagogo na rede municipal.",
+            "Ter feito a PND é obrigatório para participar.",
+            "60 das 120 vagas são para Educação Infantil e Anos Iniciais."
+          ] },
+        "claudio-mg": {
+          tipo: "Efetivo", salario: "até R$ 4.748,99", salarioValor: 4748.99, carga: null,
+          semProva: null, pnd: "1ª etapa: PND com nota mínima de 50% + 2ª etapa do concurso (confira no edital)",
+          edital: null,
+          aviso: "Uma das fontes indica inscrições de 14/12/2026 a 4/1/2027 (banca IBGP). Confira as datas no edital.",
+          resumo: [
+            "Concurso para vagas efetivas na Secretaria Municipal de Educação (banca IBGP).",
+            "Só pode seguir para a 2ª etapa quem fez a PND de 2025 ou 2026 com nota global mínima de 50%.",
+            "Vagas para professores, pedagogos e funções pedagógicas, mais cadastro de reserva."
+          ] },
+        "rio-grande-do-sul-rs": {
+          tipo: "Temporário", salario: null, salarioValor: null, carga: null,
+          semProva: null, pnd: "A nota da PND é um dos critérios de classificação",
+          edital: null,
+          resumo: [
+            "Banco de cadastro para contratos emergenciais na rede estadual do RS.",
+            "A contratação é feita pelas Coordenadorias Regionais de Educação, conforme a necessidade das escolas.",
+            "Nos cadastros anteriores, a inscrição era online no site da Seduc, uma vez por CPF, para um só município e uma só função."
+          ] }
+      };
+      EDITAIS.forEach(function (ed) {
+        var d = DETALHES[ed.id] || {};
+        ["tipo", "salario", "salarioValor", "carga", "semProva", "pnd", "resumo", "aviso"].forEach(function (k) {
+          if (ed[k] === undefined) ed[k] = d[k] === undefined ? null : d[k];
+        });
+        if (!ed.edital && d.edital) ed.edital = d.edital;
+      });
+
+
+      /* =====================================================================
+         FUNCIONAMENTO — não precisa mexer daqui para baixo
+         ===================================================================== */
+
+      var STATUS = {
+        "abertas":    { label: "Inscrições abertas" },
+        "em-breve":   { label: "Em breve" },
+        "confirmar":  { label: "Confirmar data final" },
+        "encerradas": { label: "Encerradas" }
+      };
+      var ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 13v3.2l2 1.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      var ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.4-.2Z"/></svg>';
+      var ICON_OUT = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+      function todayStart() {
+        var now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      }
+      function parseDate(iso) {
+        var p = iso.split("-");
+        return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      }
+      function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+      function diffDays(from, to) { return Math.round((to - from) / 86400000); }
+      function pad(n) { return n < 10 ? "0" + n : String(n); }
+      function ymd(d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
+      function brDate(d) { return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "/" + d.getFullYear(); }
+      function plural(n, one, many) { return n === 1 ? one : many; }
+      function normalize(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+      function fmt(n) { return n.toLocaleString("pt-BR"); }
+
+      function statusOf(ed, today) {
+        var start = parseDate(ed.start);
+        if (today < start) return "em-breve";
+        if (!ed.end) return diffDays(start, today) <= GRACE_DAYS ? "confirmar" : "encerradas";
+        return today <= parseDate(ed.end) ? "abertas" : "encerradas";
+      }
+      // Considera "aberta hoje" também o edital de data única que é hoje.
+      function isOpenToday(ed, today) {
+        var st = statusOf(ed, today);
+        return st === "abertas" || (st === "confirmar" && diffDays(parseDate(ed.start), today) === 0);
+      }
+      function countdownText(ed, today) {
+        var start = parseDate(ed.start);
+        var st = statusOf(ed, today);
+        if (st === "em-breve") {
+          var d = diffDays(today, start);
+          return d === 1 ? "Abre amanhã" : "Abre em " + d + " dias";
+        }
+        if (st === "confirmar") {
+          var since = diffDays(start, today);
+          return since === 0
+            ? "Data divulgada é hoje — confirme o prazo final no edital"
+            : "Data divulgada foi há " + since + " " + plural(since, "dia", "dias") + " — confirme no edital se ainda está aberto";
+        }
+        if (!ed.end) {
+          var past = diffDays(start, today);
+          return "A data divulgada passou há " + past + " dias — provavelmente encerrado";
+        }
+        var end = parseDate(ed.end);
+        if (st === "abertas") {
+          var left = diffDays(today, end);
+          if (left === 0) return "Último dia de inscrição: hoje";
+          if (left === 1) return "Termina amanhã";
+          return "Termina em " + left + " dias";
+        }
+        var ago = diffDays(end, today);
+        return ago === 1 ? "Encerrou ontem" : "Encerrou há " + ago + " dias";
+      }
+      function vagasText(ed) {
+        if (ed.note) return ed.note;
+        var parts = [];
+        if (ed.immediate !== null) parts.push(fmt(ed.immediate) + " " + plural(ed.immediate, "vaga imediata", "vagas imediatas"));
+        if (ed.reserve !== null) parts.push(fmt(ed.reserve) + " " + plural(ed.reserve, "vaga", "vagas") + " em cadastro de reserva");
+        return parts.join(" + ");
+      }
+      function pageUrl() {
+        if (PAGE_URL) return PAGE_URL;
+        try {
+          if (/^https?:/.test(location.href)) return location.href.split("#")[0];
+        } catch (e) {}
+        return PANEL_URL;
+      }
+
+      /* ---------- Favoritos salvos no aparelho ---------- */
+      var STORE_KEY = "pnd-editais-favoritos";
+      var favorites = {};
+      try { favorites = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { favorites = {}; }
+      function saveFavorites() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(favorites)); } catch (e) {}
+      }
+
+      /* ---------- Lembretes na agenda ---------- */
+      // Retorna os lembretes que ainda fazem sentido para o edital.
+      function reminders(ed, today) {
+        var st = statusOf(ed, today);
+        var name = ed.place + " (" + ed.uf + ")";
+        var list = [];
+        if (st === "em-breve") {
+          list.push({ kind: "abre", date: parseDate(ed.start),
+            title: (ed.end ? "Abrem inscrições" : "Inscrições (confirmar prazo)") + " – PND " + name,
+            trigger: "-PT15H" }); // 9h do dia anterior
+        }
+        if (ed.end && st !== "encerradas") {
+          list.push({ kind: "fim", date: parseDate(ed.end),
+            title: "Último dia de inscrição – PND " + name,
+            trigger: "-PT39H" }); // 9h de dois dias antes
+        }
+        return list;
+      }
+      function icsEscape(s) {
+        return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+      }
+      function eventDescription(ed) {
+        return vagasText(ed) + "\nInscrições: " + ed.period +
+          "\nConfirme tudo no edital oficial da rede.\n" + (ed.edital || PANEL_URL);
+      }
+      function buildIcs(ed, list) {
+        var now = new Date();
+        var stamp = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + "T" +
+          pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + pad(now.getUTCSeconds()) + "Z";
+        var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Editais PND//PT-BR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+        list.forEach(function (r) {
+          lines.push(
+            "BEGIN:VEVENT",
+            "UID:" + ed.id + "-" + r.kind + "@editais-pnd",
+            "DTSTAMP:" + stamp,
+            "DTSTART;VALUE=DATE:" + ymd(r.date),
+            "DTEND;VALUE=DATE:" + ymd(addDays(r.date, 1)),
+            "SUMMARY:" + icsEscape(r.title),
+            "DESCRIPTION:" + icsEscape(eventDescription(ed)),
+            "URL:" + (ed.edital || PANEL_URL),
+            "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEscape(r.title), "TRIGGER:" + r.trigger, "END:VALARM",
+            "END:VEVENT"
+          );
+        });
+        lines.push("END:VCALENDAR");
+        return lines.join("\r\n");
+      }
+      function googleCalUrl(ed, r) {
+        return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+          "&text=" + encodeURIComponent(r.title) +
+          "&dates=" + ymd(r.date) + "/" + ymd(addDays(r.date, 1)) +
+          "&details=" + encodeURIComponent(eventDescription(ed));
+      }
+      function downloadIcs(ed) {
+        var list = reminders(ed, todayStart());
+        if (!list.length) return;
+        try {
+          var blob = new Blob([buildIcs(ed, list)], { type: "text/calendar;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url; a.download = "lembrete-pnd-" + ed.id + ".ics";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        } catch (e) {
+          window.open(googleCalUrl(ed, list[list.length - 1]), "_blank", "noopener");
+        }
+      }
+
+      /* ---------- WhatsApp ---------- */
+      function waLink(text) { return "https://wa.me/?text=" + encodeURIComponent(text); }
+      function shareText(ed, today) {
+        return "📚 *Seleção de professores com nota da PND*\n" +
+          "*" + ed.place + " (" + ed.uf + ")* – " + ed.network + "\n" +
+          vagasText(ed) + "\n" +
+          (ed.salario ? "💰 Salário: " + ed.salario + (ed.carga ? " (" + ed.carga + ")" : "") + "\n" : "") +
+          (ed.semProva === true ? "✅ Não precisa fazer outra prova: vale a nota da PND\n" : "") +
+          "Inscrições: " + ed.period + " (" + countdownText(ed, today).toLowerCase() + ")\n\n" +
+          (ed.edital ? "Edital: " + ed.edital + "\n" : "") +
+          "Veja todos os editais: " + pageUrl();
+      }
+
+      /* ---------- Estado e elementos ---------- */
+      var DEFAULT_STATE = { query: "", region: "", uf: "", network: "", tipo: "", noExam: false, status: "ativos", sort: "prazo", onlyFavs: false };
+      var state = Object.assign({}, DEFAULT_STATE);
+
+      var els = {
+        stats: document.getElementById("stats"),
+        search: document.getElementById("search"),
+        region: document.getElementById("region"),
+        uf: document.getElementById("uf"),
+        sort: document.getElementById("sort"),
+        network: document.getElementById("network"),
+        tipo: document.getElementById("tipo"),
+        noExam: document.getElementById("noexam-toggle"),
+        chips: document.getElementById("status-chips"),
+        favToggle: document.getElementById("fav-toggle"),
+        clear: document.getElementById("clear"),
+        results: document.getElementById("results-line"),
+        cards: document.getElementById("cards")
+      };
+
+      function renderStats(today) {
+        var immediate = 0, reserve = 0, open = 0;
+        EDITAIS.forEach(function (ed) {
+          if (statusOf(ed, today) !== "encerradas") {
+            if (ed.immediate) immediate += ed.immediate;
+            if (ed.reserve) reserve += ed.reserve;
+          }
+          if (isOpenToday(ed, today)) open += 1;
+        });
+        var items = [
+          [String(EDITAIS.length), "redes com editais listados"],
+          [fmt(immediate), "vagas imediatas em seleções ativas"],
+          [fmt(reserve), "vagas de reserva em seleções ativas"],
+          [String(open), open === 1 ? "seleção com inscrições abertas hoje" : "seleções com inscrições abertas hoje"]
+        ];
+        els.stats.innerHTML = items.map(function (it) {
+          return '<div class="stat"><strong>' + it[0] + '</strong><span>' + it[1] + '</span></div>';
+        }).join("");
+      }
+
+      function renderStale(today) {
+        var updated = parseDate(DATA_UPDATED);
+        document.getElementById("updated-date").textContent = brDate(updated);
+        var age = diffDays(updated, today);
+        var box = document.getElementById("stale");
+        if (age > STALE_AFTER_DAYS) {
+          document.getElementById("stale-text").innerHTML =
+            "<strong>Esta lista foi atualizada há " + age + " dias.</strong> Podem existir editais novos ou prazos alterados. " +
+            'Confira a lista completa no <a href="' + PANEL_URL + '" target="_blank" rel="noopener">painel oficial do MEC</a>.';
+          box.hidden = false;
+        } else {
+          box.hidden = true;
+        }
+      }
+
+      function renderChips(today) {
+        var counts = { "ativos": 0, "abertas": 0, "em-breve": 0, "confirmar": 0, "encerradas": 0, "todos": EDITAIS.length };
+        EDITAIS.forEach(function (ed) {
+          var st = statusOf(ed, today);
+          counts[st] += 1;
+          if (st !== "encerradas") counts.ativos += 1;
+        });
+        var defs = [
+          ["ativos", "Ativos"],
+          ["abertas", "Inscrições abertas"],
+          ["em-breve", "Em breve"],
+          ["confirmar", "Confirmar data final"],
+          ["encerradas", "Encerradas"],
+          ["todos", "Todos"]
+        ];
+        els.chips.innerHTML = defs.map(function (d) {
+          var pressed = state.status === d[0] ? "true" : "false";
+          var dot = STATUS[d[0]] ? '<span class="dot" aria-hidden="true"></span>' : "";
+          return '<button type="button" class="chip" data-status="' + d[0] + '" aria-pressed="' + pressed + '">' +
+            dot + d[1] + ' <span class="count">' + counts[d[0]] + '</span></button>';
+        }).join("");
+      }
+
+      function sortList(list, today) {
+        var rank = { "abertas": 0, "confirmar": 1, "em-breve": 2, "encerradas": 3 };
+        var arr = list.slice();
+        if (state.sort === "salario") {
+          arr.sort(function (a, b) { return (b.salarioValor || 0) - (a.salarioValor || 0); });
+        } else if (state.sort === "cidade") {
+          arr.sort(function (a, b) { return a.place.localeCompare(b.place, "pt-BR"); });
+        } else if (state.sort === "vagas") {
+          arr.sort(function (a, b) { return (b.immediate || 0) - (a.immediate || 0); });
+        } else if (state.sort === "abertura") {
+          arr.sort(function (a, b) { return parseDate(a.start) - parseDate(b.start); });
+        } else {
+          arr.sort(function (a, b) {
+            var sa = statusOf(a, today), sb = statusOf(b, today);
+            if (rank[sa] !== rank[sb]) return rank[sa] - rank[sb];
+            // Abertas: quem termina antes. Em breve/confirmar: quem abre antes. Encerradas: as mais recentes primeiro.
+            var key = function (ed, st) {
+              return (st === "abertas" || st === "encerradas") ? parseDate(ed.end || ed.start) : parseDate(ed.start);
+            };
+            var da = key(a, sa), db = key(b, sb);
+            return sa === "encerradas" ? db - da : da - db;
+          });
+        }
+        return arr;
+      }
+
+      function detailsHtml(ed) {
+        var html = "";
+        var tags = "";
+        if (ed.tipo) tags += '<span class="tag ' + (ed.tipo === "Efetivo" ? "tag-efetivo" : "tag-temp") + '">' +
+          (ed.tipo === "Efetivo" ? "Vaga efetiva (concurso)" : "Contrato temporário") + '</span>';
+        if (ed.semProva === true) tags += '<span class="tag">Sem prova extra</span>';
+        if (tags) html += '<div class="tags">' + tags + '</div>';
+        html += ed.salario
+          ? '<div class="salary"><strong>' + ed.salario + '</strong>' + (ed.carga ? '<span>' + ed.carga + '</span>' : "") + '</div>'
+          : '<div class="salary-missing">Salário: ainda não conferido — veja no edital</div>';
+        if (ed.pnd) {
+          html += ed.semProva === true
+            ? '<div class="pnd-box ok"><b>✓ Você não precisa fazer outra prova</b><span>' + ed.pnd + '</span></div>'
+            : '<div class="pnd-box"><b>Como a nota da PND é usada</b>' + ed.pnd + '</div>';
+        }
+        if (ed.aviso) html += '<p class="aviso"><strong>Atenção:</strong> ' + ed.aviso + '</p>';
+        html += ed.resumo && ed.resumo.length
+          ? '<details class="resumo"><summary>Resumo do edital</summary><ul>' +
+              ed.resumo.map(function (r) { return "<li>" + r + "</li>"; }).join("") + '</ul></details>'
+          : '<p class="resumo-empty">Resumo em preparação. Enquanto isso, confira o edital da rede.</p>';
+        return html;
+      }
+
+      function cardHtml(ed, today) {
+        var st = statusOf(ed, today);
+        var isFav = !!favorites[ed.id];
+        var vagas = "";
+        if (ed.note) {
+          vagas = '<div class="vaga-note">' + ed.note + '</div>';
+        } else {
+          var boxes = "";
+          if (ed.immediate !== null) {
+            boxes += '<div class="vaga"><strong>' + fmt(ed.immediate) + '</strong><span>' +
+              plural(ed.immediate, "vaga imediata", "vagas imediatas") + '</span></div>';
+          }
+          if (ed.reserve !== null) {
+            boxes += '<div class="vaga"><strong>' + fmt(ed.reserve) + '</strong><span>' +
+              plural(ed.reserve, "vaga em cadastro de reserva", "vagas em cadastro de reserva") + '</span></div>';
+          }
+          vagas = '<div class="vagas">' + boxes + '</div>';
+        }
+        var urgent = st === "abertas" && diffDays(today, parseDate(ed.end)) <= 3;
+        var singleNote = "";
+        if (!ed.end) {
+          singleNote = st === "encerradas"
+            ? '<p class="source-note">A fonte divulgou só uma data, que já passou. Se ainda tiver interesse, confira no edital da rede se houve prorrogação.</p>'
+            : '<p class="source-note">A fonte divulgou apenas esta data, sem data final. Confirme o período completo no edital da rede.</p>';
+        }
+
+        var rem = reminders(ed, today);
+        var actions = "";
+        if (st !== "encerradas") {
+          if (rem.length) {
+            actions += '<button type="button" class="act" data-ics="' + ed.id + '" ' +
+              'aria-label="Lembrar na agenda: ' + ed.place + ' (' + ed.uf + ')">' + ICON_CAL + 'Lembrete</button>';
+          }
+          actions += '<a class="act act-wa" href="' + waLink(shareText(ed, today)) + '" target="_blank" rel="noopener" ' +
+            'aria-label="Compartilhar no WhatsApp: ' + ed.place + ' (' + ed.uf + ')">' + ICON_WA + 'WhatsApp</a>';
+        }
+        var links = ed.edital
+          ? '<a class="card-link" href="' + ed.edital + '" target="_blank" rel="noopener">Ver edital da rede' + ICON_OUT + '</a>' +
+            '<a class="small-link" href="' + PANEL_URL + '" target="_blank" rel="noopener">Painel do MEC</a>'
+          : '<a class="card-link" href="' + PANEL_URL + '" target="_blank" rel="noopener">Conferir no painel oficial do MEC' + ICON_OUT + '</a>';
+        if (rem.length && st !== "encerradas") {
+          links += '<a class="small-link" href="' + googleCalUrl(ed, rem[rem.length - 1]) + '" target="_blank" rel="noopener">ou Google Agenda</a>';
+        }
+
+        return '<article class="card">' +
+          '<div class="card-top"><div>' +
+            '<div class="meta">' + ed.region + ' · ' + ed.network + '</div>' +
+            '<h3>' + ed.place + ' <span class="uf">(' + ed.uf + ')</span></h3>' +
+          '</div>' +
+          '<button type="button" class="fav-btn" data-fav="' + ed.id + '" aria-pressed="' + isFav + '" ' +
+            'aria-label="' + (isFav ? "Desfavoritar " : "Favoritar ") + ed.place + ' (' + ed.uf + ')" ' +
+            'title="' + (isFav ? "Desfavoritar" : "Favoritar") + '">' +
+            '<svg viewBox="0 0 24 24" fill="' + (isFav ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z" stroke-linejoin="round"/></svg>' +
+          '</button></div>' +
+          '<span class="badge badge-' + st + '"><span class="dot" aria-hidden="true"></span>' + STATUS[st].label + '</span>' +
+          vagas +
+          detailsHtml(ed) +
+          '<div class="period"><span class="label">Inscrições</span>' + ed.period +
+            '<br /><span class="countdown' + (urgent ? " countdown-urgent" : "") + '">' + countdownText(ed, today) + '</span></div>' +
+          singleNote +
+          '<div class="card-foot">' +
+            (actions ? '<div class="card-actions">' + actions + '</div>' : "") +
+            '<div class="card-links">' + links + '</div>' +
+          '</div>' +
+        '</article>';
+      }
+
+      function render() {
+        var today = todayStart();
+        renderStale(today);
+        renderStats(today);
+        renderChips(today);
+        var q = normalize(state.query.trim());
+        var filtered = EDITAIS.filter(function (ed) {
+          var st = statusOf(ed, today);
+          if (state.region && ed.region !== state.region) return false;
+          if (state.uf && ed.uf !== state.uf) return false;
+          if (state.status === "ativos" && st === "encerradas") return false;
+          if (STATUS[state.status] && st !== state.status) return false;
+          if (state.onlyFavs && !favorites[ed.id]) return false;
+          if (state.network && ed.network !== state.network) return false;
+          if (state.tipo && ed.tipo !== state.tipo) return false;
+          if (state.noExam && ed.semProva !== true) return false;
+          if (q) {
+            var hay = normalize(ed.place + " " + ed.uf + " " + ed.region);
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+        var sorted = sortList(filtered, today);
+        var closed = EDITAIS.filter(function (ed) { return statusOf(ed, today) === "encerradas"; }).length;
+        var isDefault = state.status === "ativos" && !q && !state.region && !state.uf && !state.onlyFavs && !state.network && !state.tipo && !state.noExam;
+        els.results.innerHTML = isDefault
+          ? "Mostrando <strong>" + sorted.length + " " + plural(sorted.length, "edital ativo", "editais ativos") + "</strong>" +
+            (closed ? " · " + closed + " " + plural(closed, "encerrado fica", "encerrados ficam") + " no filtro “Encerradas”." : ".")
+          : "Mostrando <strong>" + sorted.length + " de " + EDITAIS.length + " editais</strong> com os filtros escolhidos.";
+        if (!sorted.length) {
+          els.cards.innerHTML = '<div class="empty"><h3>Nenhum edital encontrado</h3>' +
+            '<p>' + (state.onlyFavs && !Object.keys(favorites).length
+              ? "Você ainda não favoritou nenhum edital. Toque na estrela de um card para marcá-lo."
+              : "Tente outra cidade, escolha “Todos” ou limpe os filtros.") + '</p></div>';
+        } else {
+          els.cards.innerHTML = sorted.map(function (ed) { return cardHtml(ed, today); }).join("");
+        }
+        els.favToggle.setAttribute("aria-pressed", state.onlyFavs ? "true" : "false");
+        els.noExam.setAttribute("aria-pressed", state.noExam ? "true" : "false");
+      }
+
+      /* ---------- Links fixos ---------- */
+      document.getElementById("hero-panel").href = PANEL_URL;
+      document.getElementById("footer-panel").href = PANEL_URL;
+      document.getElementById("hero-alerts").href = ALERTS_URL;
+      document.getElementById("hero-share").href = waLink(
+        "📚 Editais de seleção de professores que usam a nota da *Prova Nacional Docente (PND)*: vagas e prazos em um só lugar.\n" + pageUrl());
+      (function alertButtons() {
+        var html = "";
+        if (WHATSAPP_GROUP_URL) {
+          html += '<a class="btn btn-wa" href="' + WHATSAPP_GROUP_URL + '" target="_blank" rel="noopener">' +
+            ICON_WA.replace("<svg ", '<svg width="18" height="18" ') + 'Entrar no grupo de alertas</a>';
+          document.getElementById("alert-text").textContent =
+            "Entre no grupo de WhatsApp para receber aviso de editais novos, ou cadastre seu e-mail no boletim semanal gratuito do MEC.";
+        }
+        html += '<a class="btn btn-brand" href="' + ALERTS_URL + '" target="_blank" rel="noopener">Cadastrar e-mail no MEC</a>';
+        document.getElementById("alert-actions").innerHTML = html;
+      })();
+
+      /* ---------- UFs a partir dos dados ---------- */
+      (function fillUfs() {
+        var seen = {};
+        EDITAIS.forEach(function (ed) { seen[ed.uf] = true; });
+        Object.keys(seen).sort().forEach(function (uf) {
+          var opt = document.createElement("option");
+          opt.value = uf; opt.textContent = uf;
+          els.uf.appendChild(opt);
+        });
+      })();
+
+      /* ---------- Eventos ---------- */
+      els.chips.addEventListener("click", function (e) {
+        var chip = e.target.closest(".chip");
+        if (!chip) return;
+        state.status = chip.getAttribute("data-status");
+        render();
+      });
+      els.cards.addEventListener("click", function (e) {
+        var fav = e.target.closest("[data-fav]");
+        if (fav) {
+          var id = fav.getAttribute("data-fav");
+          if (favorites[id]) delete favorites[id]; else favorites[id] = true;
+          saveFavorites();
+          render();
+          return;
+        }
+        var cal = e.target.closest("[data-ics]");
+        if (cal) {
+          var ed = EDITAIS.filter(function (x) { return x.id === cal.getAttribute("data-ics"); })[0];
+          if (ed) downloadIcs(ed);
+        }
+      });
+      els.search.addEventListener("input", function () { state.query = els.search.value; render(); });
+      els.region.addEventListener("change", function () { state.region = els.region.value; render(); });
+      els.uf.addEventListener("change", function () { state.uf = els.uf.value; render(); });
+      els.sort.addEventListener("change", function () { state.sort = els.sort.value; render(); });
+      els.network.addEventListener("change", function () { state.network = els.network.value; render(); });
+      els.tipo.addEventListener("change", function () { state.tipo = els.tipo.value; render(); });
+      els.noExam.addEventListener("click", function () { state.noExam = !state.noExam; render(); });
+      els.favToggle.addEventListener("click", function () { state.onlyFavs = !state.onlyFavs; render(); });
+      els.clear.addEventListener("click", function () {
+        state = Object.assign({}, DEFAULT_STATE);
+        els.search.value = ""; els.region.value = ""; els.uf.value = ""; els.sort.value = "prazo";
+        els.network.value = ""; els.tipo.value = "";
+        render();
+      });
+
+      render();
+
+      /* ---------- App: instalação, sem internet e atualização diária ---------- */
+      (function app() {
+        var bar = document.getElementById("install-bar");
+        var btn = document.getElementById("install-btn");
+        var txt = document.getElementById("install-text");
+        var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+        var dismissed = false;
+        try { dismissed = localStorage.getItem("pnd-install-dismissed") === "1"; } catch (e) {}
+        var deferred = null;
+
+        if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) {
+          navigator.serviceWorker.register("sw.js").catch(function () {});
+        }
+
+        window.addEventListener("beforeinstallprompt", function (e) {
+          e.preventDefault();
+          deferred = e;
+          if (!standalone && !dismissed) bar.hidden = false;
+        });
+        btn.addEventListener("click", function () {
+          if (deferred) {
+            deferred.prompt();
+            deferred.userChoice.then(function () { deferred = null; bar.hidden = true; });
+          } else {
+            bar.hidden = true;
+          }
+        });
+        document.getElementById("install-close").addEventListener("click", function () {
+          bar.hidden = true;
+          try { localStorage.setItem("pnd-install-dismissed", "1"); } catch (e) {}
+        });
+
+        // iPhone/iPad não tem botão de instalar: mostra o passo a passo.
+        var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        if (isIos && !standalone && !dismissed) {
+          txt.textContent = "No Safari, toque em Compartilhar (quadrado com seta) e depois em “Adicionar à Tela de Início”.";
+          btn.textContent = "Entendi";
+          bar.hidden = false;
+        }
+        window.addEventListener("appinstalled", function () { bar.hidden = true; });
+
+        // Aviso quando estiver sem internet.
+        var pill = document.getElementById("offline-pill");
+        function net() { pill.hidden = navigator.onLine; }
+        window.addEventListener("online", net);
+        window.addEventListener("offline", net);
+        net();
+
+        // Se o app ficar aberto de um dia para o outro, recalcula prazos ao voltar para ele.
+        var lastDay = todayStart().getTime();
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible" && todayStart().getTime() !== lastDay) {
+            lastDay = todayStart().getTime();
+            render();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
