@@ -1,6 +1,6 @@
 {
-  "name": "Editais da PND",
-  "short_name": "Editais PND",
+  "name": "PND na veia",
+  "short_name": "PND na veia",
   "description": "Editais de seleção de professores que usam a nota da Prova Nacional Docente: vagas, prazos e alertas.",
   "lang": "pt-BR",
   "start_url": "./",

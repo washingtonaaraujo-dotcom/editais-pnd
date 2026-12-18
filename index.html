@@ -6,13 +6,13 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Acompanhe os editais de seleção de professores que utilizam a nota da Prova Nacional Docente (PND): vagas, prazos de inscrição e links oficiais do MEC." />
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
-    <title>Editais da PND</title>
+    <title>PND na veia — editais da Prova Nacional Docente</title>
     <link rel="manifest" href="manifest.webmanifest" />
     <meta name="theme-color" content="#0a6b45" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Editais PND" />
+    <meta name="apple-mobile-web-app-title" content="PND na veia" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -349,9 +349,9 @@
       <div class="wrap">
         <span class="kicker">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z" fill="currentColor"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5l-6 3-6-3Z" fill="currentColor"/></svg>
-          Prova Nacional Docente · PND
+          Editais da Prova Nacional Docente
         </span>
-        <h1>Editais da PND para acompanhar</h1>
+        <h1>PND na veia</h1>
         <p class="lead">
           Seleções de professores que utilizam a nota da PND, reunidas em um só lugar:
           vagas, salário, prazos, como a nota da PND é usada e um resumo de cada edital.
@@ -378,7 +378,7 @@
       <div class="install-bar" id="install-bar" hidden>
         <img src="icons/icon-192.png" alt="" />
         <div class="txt">
-          <strong>Instale o app Editais PND</strong>
+          <strong>Instale o app PND na veia</strong>
           <span id="install-text">Fica na tela inicial e abre mesmo sem internet.</span>
         </div>
         <button type="button" class="btn btn-brand" id="install-btn">Instalar</button>
@@ -504,6 +504,7 @@
 
     <footer>
       <div class="wrap">
+        <p style="margin:0 0 12px"><strong>PND na veia é um serviço independente, sem ligação com o MEC ou o Inep.</strong> Confira sempre o edital oficial e o Diário Oficial.</p>
         <h2>Fontes e atualização</h2>
         <ul>
           <li>Dados dos editais verificados em 17/12/2026, a partir da divulgação do MEC de 16/12/2026 resumida em: <a href="https://concursos.estrategia.com/portal/pnd-2026-vagas-por-participantes/" target="_blank" rel="noopener">Estratégia Concursos — PND 2026: cidades e estados participantes</a>.</li>
@@ -796,7 +797,7 @@
         var now = new Date();
         var stamp = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + "T" +
           pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + pad(now.getUTCSeconds()) + "Z";
-        var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Editais PND//PT-BR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+        var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//PND na veia//PT-BR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
         list.forEach(function (r) {
           lines.push(
             "BEGIN:VEVENT",
@@ -838,7 +839,7 @@
       /* ---------- WhatsApp ---------- */
       function waLink(text) { return "https://wa.me/?text=" + encodeURIComponent(text); }
       function shareText(ed, today) {
-        return "📚 *Seleção de professores com nota da PND*\n" +
+        return "📚 *PND na veia* – seleção de professores com nota da PND\n" +
           "*" + ed.place + " (" + ed.uf + ")* – " + ed.network + "\n" +
           vagasText(ed) + "\n" +
           (ed.salario ? "💰 Salário: " + ed.salario + (ed.carga ? " (" + ed.carga + ")" : "") + "\n" : "") +
@@ -1104,7 +1105,7 @@
       document.getElementById("footer-panel").href = PANEL_URL;
       document.getElementById("hero-alerts").href = ALERTS_URL;
       document.getElementById("hero-share").href = waLink(
-        "📚 Editais de seleção de professores que usam a nota da *Prova Nacional Docente (PND)*: vagas e prazos em um só lugar.\n" + pageUrl());
+        "📚 *PND na veia*: editais de seleção de professores que usam a nota da *Prova Nacional Docente (PND)*: vagas e prazos em um só lugar.\n" + pageUrl());
       (function alertButtons() {
         var html = "";
         if (WHATSAPP_GROUP_URL) {
